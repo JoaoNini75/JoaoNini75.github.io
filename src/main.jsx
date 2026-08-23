@@ -5,6 +5,7 @@ import './styles.css'
 const projects = [
   {
     title: 'Formal Verification of Programs Equivalence',
+    link: "https://github.com/JoaoNini75/MasterThesis",
     kind: "Master's Thesis",
     summary: 'A transpiler and analysis tool exploring program equivalence through AST-level transformations.',
     tech: ['OCaml', 'Python', 'JavaScript', 'HTML', 'CSS', 'ASTs'],
@@ -16,24 +17,26 @@ const projects = [
   },
   {
     title: 'Campus Management Application',
+    link: "",
     kind: "Bachelor's Final Project",
-    summary: 'A full-stack campus application built by a five-person team, with a strong focus on backend design and resilience.',
+    summary: 'A full-stack application designed to support daily campus life, with a strong focus on backend design and resilience.',
     tech: ['Java', 'Flutter', 'Google Cloud Platform'],
     details: [
-      'Worked in a team of five on a full-stack campus application.',
+      'The first project where (my 4 colleagues and) I decided everything: we defined the features, created the design, implemented, and tested the application.',
       'Focused on back-end design, database definition, and server implementation.',
       'The server was the most resilient out of 14 teams during load testing.'
     ]
   },
   {
     title: 'PicastloSocial',
+    link: "https://github.com/JoaoNini75/PicastloSocial",
     kind: 'University Group Project',
-    summary: 'A layered, microservices-based social network connecting a Kotlin/Spring backend with a React frontend.',
+    summary: 'A layered, microservices-based social network connecting a Kotlin/Spring backend with a React/Redux frontend.',
     tech: ['Spring', 'Kotlin', 'H2', 'React', 'Redux', 'TypeScript', 'OpenAPI 3.0'],
     details: [
-      'Contributed to a layered, microservices-based social network.',
-      'Worked across backend and frontend integration.',
-      'The system included OpenAPI 3.0 documentation and full-stack integration.'
+      'Worked on a layered, microservices-based social network.',
+      'Contributed to backend and frontend development, and their integration.',
+      'The system included OpenAPI 3.0 documentation and was built by a team of 3.'
     ]
   }
 ]
@@ -46,7 +49,7 @@ const experience = [
     logo: 'https://opensoft.pt/wp-content/uploads/2024/08/logo-square-transparent.png',
     summary: 'Working on modernizing and maintaining enterprise applications across backend and frontend technologies.',
     details: [
-      'Migrated legacy applications to modern technologies including React, Kotlin and Java.',
+      'Migrated legacy applications and developed new ones using modern technologies such as React, Kotlin, and Java.',
       'Maintained multiple Spring and Java projects, resolving production and development issues.',
       'Increased automatic test coverage of a 50k+ LoC project by 5% using JUnit and Mockito.'
     ]
@@ -66,17 +69,18 @@ const experience = [
 ]
 
 const skills = {
-  Backend: ['Java', 'Spring Framework', 'Kotlin', 'REST APIs', 'JUnit', 'Mockito'],
-  Frontend: ['React', 'JavaScript', 'TypeScript', 'HTML', 'CSS'],
-  Data: ['Oracle Database', 'H2'],
-  Other: ['Python', 'OCaml', 'OpenAPI 3.0']
+  Backend: ['Java', "Spring Boot", 'Kotlin', 'Python', 'OCaml'],
+  Frontend: ['React', 'TypeScript', 'JavaScript', 'Redux', 'HTML'],
+  Databases: ['Oracle', "DB2", 'H2'],
+  Tools: ['Git', 'Maven', "Gradle", "Gemini CLI", 'OpenAPI 3.0'],
+  Other: ['JUnit 5', "Mockito", "Formal Verification", "Transpilers", "AST Transformations"]
 }
 
 const certifications = [
-  ['Critical Thinking & Problem Solving', 'Santander Open Academy · June 2025'],
-  ['Negotiation', 'Santander Open Academy · June 2025'],
-  ['Escola das Finanças', 'Magma Studio · March 2025'],
-  ['Public Speaking Skills Workshop', 'Magma Studio · November 2025']
+  ['Public Speaking Skills Workshop', 'Magma Studio · November 2025', "https://www.linkedin.com/in/jo%C3%A3o-nini-8941b1234/overlay/Certifications/553749234/treasury/?profileId=ACoAADpn0rAB4_0dMkAyK99XC0PhptR3h1nV_bY"],
+  ['Critical Thinking & Problem Solving', 'Santander Open Academy · June 2025', "https://www.linkedin.com/in/jo%C3%A3o-nini-8941b1234/overlay/Certifications/224355237/treasury/?profileId=ACoAADpn0rAB4_0dMkAyK99XC0PhptR3h1nV_bY"],
+  ['Negotiation', 'Santander Open Academy · June 2025', "https://www.linkedin.com/in/jo%C3%A3o-nini-8941b1234/overlay/Certifications/831278172/treasury/?profileId=ACoAADpn0rAB4_0dMkAyK99XC0PhptR3h1nV_bY"],
+  ['Escola das Finanças', 'Magma Studio · March 2025', "https://www.linkedin.com/in/jo%C3%A3o-nini-8941b1234/overlay/Certifications/558850703/treasury/?profileId=ACoAADpn0rAB4_0dMkAyK99XC0PhptR3h1nV_bY"]
 ]
 
 function Icon({ name, size = 18 }) {
@@ -99,7 +103,7 @@ function App() {
     const savedTheme = localStorage.getItem('theme')
     return savedTheme ? savedTheme === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches
   })
-  const [open, setOpen] = useState({ about: false, experience: {}, projects: {}, skills: false })
+  const [open, setOpen] = useState({ about: false, experience: { 0: true }, projects: {}, skills: false })
   const [menuOpen, setMenuOpen] = useState(false)
 
   useEffect(() => {
@@ -117,7 +121,7 @@ function App() {
       <header className="navbar">
         <div className="nav-inner">
           <button className="brand" onClick={() => scrollTo('home')} aria-label="Go to homepage">
-            <span className="brand-mark">JN</span>
+            <img src="/favicon.svg" alt=""/>
             <span>João Nini</span>
           </button>
 
@@ -142,14 +146,14 @@ function App() {
             <p className="eyebrow">Software Engineer · Lisbon, Portugal</p>
             <h1>João Nini</h1>
             <p className="hero-lead">Full-stack software engineer with a focus on backend systems, APIs and reliable software.</p>
-            <p className="hero-secondary">Currently working at Opensoft, building and modernizing applications with Java, Kotlin, Spring and React.</p>
+            <p className="hero-secondary">Currently building and modernizing applications with Java, Spring, Kotlin and React.</p>
             <div className="hero-actions">
-              <button className="button primary" onClick={() => scrollTo('projects')}>View my work <Icon name="arrow" size={16} /></button>
+              <button className="button primary" onClick={() => scrollTo('experience')}>Discover my journey<Icon name="arrow" size={16} /></button>
               <a className="button secondary" href="./CV-JoaoNini.pdf" download>Download CV <Icon name="download" size={16} /></a>
             </div>
             <div className="social-row">
-              <a href="https://github.com/JoaoNini75" target="_blank" rel="noreferrer"><Icon name="github" /> GitHub</a>
               <a href="https://www.linkedin.com/in/joao-nini-8941b1234" target="_blank" rel="noreferrer"><Icon name="linkedin" /> LinkedIn</a>
+              <a href="https://github.com/JoaoNini75" target="_blank" rel="noreferrer"><Icon name="github" /> GitHub</a>
               <a href="mailto:nini7500@gmail.com"><Icon name="mail" /> Email</a>
             </div>
           </div>
@@ -158,11 +162,11 @@ function App() {
         <section id="about" className="section content-section">
           <SectionHeading title="About Me" />
           <div className="section-body narrow">
-            <p className="lead">I'm a software engineer based in Lisbon with a background in Computer Science and experience building full-stack applications, with a particular interest in backend development.</p>
+            <p className="lead">I'm a software engineer based in Lisbon with a Master's in Computer Science and experience building full-stack applications, with a particular interest in Java and backend development.</p>
             {open.about && (
               <div className="expanded-copy">
-                <p>I enjoy working across the stack, from designing APIs and backend systems to building the interfaces that consume them. My experience includes production software, university projects and a master's thesis that explored program equivalence through transpilation and AST transformations.</p>
-                <p>Outside software, I enjoy gaming, cars and motorsport, and music.</p>
+                <p>I enjoy working across the stack, from designing APIs and backend systems to building the interfaces that consume them, and their integration. My experience includes production software, university projects and a master's thesis that explored program equivalence through transpilation and AST transformations.</p>
+                <p>Outside of software, I love listening to music, enjoy a good gaming session, and have a passion for cars and motorsport.</p>
               </div>
             )}
             <ExpandButton open={open.about} onClick={() => setOpen({ ...open, about: !open.about })} />
@@ -195,12 +199,20 @@ function App() {
         <section id="projects" className="section content-section">
           <SectionHeading title="Projects" />
           <div className="section-body">
-            <p className="section-intro">A selection of my most interesting projects.</p>
+            <p className="section-intro">Some of my most interesting projects</p>
             <div className="project-list">
               {projects.map((project, index) => (
                 <article className={`project-card ${open.projects[index] ? 'expanded' : ''}`} key={project.title}>
                   <div className="project-topline"><span>{project.kind}</span></div>
-                  <h3>{project.title}</h3>
+                  <h3>
+                    {project.link ? (
+                      <a href={project.link} target="_blank" rel="noreferrer">
+                        {project.title}
+                      </a>
+                    ) : (
+                      project.title
+                    )}
+                  </h3>
                   <p>{project.summary}</p>
                   <div className="tags">{project.tech.map((t) => <span key={t}>{t}</span>)}</div>
                   {open.projects[index] && <div className="project-details"><h4>What I worked on</h4><ul>{project.details.map((d) => <li key={d}>{d}</li>)}</ul></div>}
@@ -212,33 +224,106 @@ function App() {
         </section>
 
         <section id="skills" className="section content-section">
-          <SectionHeading title="Skills & Education" />
-          <div className="section-body skills-grid">
-            <div className="education-panel">
-              <div className="org-row education-row">
-                <div className="logo-wrap nova-logo"><img src="https://www.fct.unl.pt/sites/default/files/favicon_3.ico" alt="" onError={(e) => { e.currentTarget.style.display = 'none'; e.currentTarget.parentElement.classList.add('logo-fallback') }} /><span>N</span></div>
-                <div className="org-copy"><h3>Faculdade de Ciências e Tecnologia, Universidade Nova de Lisboa</h3><p>Integrated MSc in Computer Science</p></div>
-              </div>
-              <div className="education-meta"><span>Completed December 2025</span><span>BSc: 14/20 · MSc: 15/20</span></div>
-              <div className="thesis"><strong>Master's thesis</strong><span>Formal Verification of Programs Equivalence · 18/20</span></div>
-            </div>
+          <SectionHeading title="Education, Skills & More" />
+          <div className="section-body skills-section">
 
-            <div className="skills-panel">
-              <div className="skill-groups">
-                {Object.entries(skills).map(([group, values]) => (
-                  <div className="skill-group" key={group}><h3>{group}</h3><div className="tags">{values.map((v) => <span key={v}>{v}</span>)}</div></div>
-                ))}
-              </div>
+            {/* Education + Languages */}
+            <div className="education-languages-row">
 
-              <div className="language-group"><h3>Languages</h3><div className="language-list"><span>Portuguese <b>Native</b></span><span>English <b>C1</b></span><span>Spanish <b>A2</b></span></div></div>
+              <div className="education-panel subsection">
+                <h3>Education</h3>
 
-              <div className="certifications">
-                <div className="cert-header"><h3>Certifications & Courses</h3><button onClick={() => setOpen({ ...open, skills: !open.skills })}>{open.skills ? 'Show less' : 'View all'} <Icon name="chevron" size={15} /></button></div>
-                <div className={`cert-list ${open.skills ? 'show-all' : ''}`}>
-                  {(open.skills ? certifications : certifications.slice(0, 2)).map(([title, meta]) => <div className="cert" key={title}><strong>{title}</strong><span>{meta}</span></div>)}
+                <div className="org-row education-row">
+                  <div className="logo-wrap nova-logo">
+                    <img
+                      src="https://www.fct.unl.pt/sites/default/files/favicon_3.ico"
+                      alt=""
+                      onError={(e) => {
+                        e.currentTarget.style.display = 'none'
+                        e.currentTarget.parentElement.classList.add('logo-fallback')
+                      }}
+                    />
+                    <span>N</span>
+                  </div>
+
+                  <div className="org-copy">
+                    <h4>Faculdade de Ciências e Tecnologia, Universidade Nova de Lisboa</h4>
+                    <p>Integrated MSc in Computer Science</p>
+                  </div>
+                </div>
+
+                <div className="education-meta">
+                  <span>Completed December 2025</span>
+                  <span>BSc: 14/20 · MSc: 15/20</span>
+                </div>
+
+                <div className="thesis">
+                  <strong>Master's thesis</strong>
+                  <span>Formal Verification of Programs Equivalence · 18/20</span>
                 </div>
               </div>
+
+              <div className="languages-panel subsection">
+                <h3>Languages</h3>
+
+                <div className="language-list">
+                  <div className="language-row"><span>Portuguese</span><strong>Native</strong></div>
+                  <div className="language-row"><span>English</span><strong>C1</strong></div>
+                  <div className="language-row"><span>Spanish</span><strong>A2</strong></div>
+                </div>
+              </div>
+
             </div>
+
+
+            {/* Skills */}
+            <div className="skills-panel subsection">
+              <h3>Skills</h3>
+
+              <div className="skill-groups">
+                {Object.entries(skills).map(([group, values]) => (
+                  <div className="skill-group" key={group}>
+                    <h4>{group}</h4>
+
+                    <div className="tags">
+                      {values.map((v) => (
+                        <span key={v}>{v}</span>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+
+            {/* Certifications */}
+            <div className="certifications subsection">
+              <div className="cert-header">
+                <h3>Certifications & Courses</h3>
+
+                <button
+                  onClick={() => setOpen({ ...open, skills: !open.skills })}
+                >
+                  {open.skills ? 'Show less' : 'View all'}
+                  <Icon name="chevron" size={15} />
+                </button>
+              </div>
+
+              <div className={`cert-list ${open.skills ? 'show-all' : ''}`}>
+                {(open.skills
+                  ? certifications
+                  : certifications.slice(0, 3)
+                ).map(([title, meta, link]) => (
+                  <div className="cert" key={title}>
+                    <a href={link} target="_blank" rel="noreferrer">
+                      <strong>{title}</strong>
+                    </a>
+                    <span>{meta}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
           </div>
         </section>
 
@@ -247,15 +332,15 @@ function App() {
           <div className="contact-body">
             <div>
               <p className="lead">Interested in working together or just want to talk software?</p>
-              <p className="contact-copy">The easiest way to reach me is by email. You can also find me on GitHub and LinkedIn.</p>
+              <p className="contact-copy">You can find me on LinkedIn and GitHub, or simply send me a good old-fashioned email.</p>
             </div>
             <div className="contact-actions">
               <a className="button primary" href="mailto:nini7500@gmail.com"><Icon name="mail" size={16} /> Get in touch</a>
               <a className="button secondary" href="./CV-JoaoNini.pdf" download><Icon name="download" size={16} /> Download CV</a>
             </div>
             <div className="contact-links">
-              <a href="https://github.com/JoaoNini75" target="_blank" rel="noreferrer">GitHub <Icon name="arrow" size={15} /></a>
               <a href="https://www.linkedin.com/in/joao-nini-8941b1234" target="_blank" rel="noreferrer">LinkedIn <Icon name="arrow" size={15} /></a>
+              <a href="https://github.com/JoaoNini75" target="_blank" rel="noreferrer">GitHub <Icon name="arrow" size={15} /></a>
               <a href="mailto:nini7500@gmail.com">nini7500@gmail.com <Icon name="arrow" size={15} /></a>
             </div>
           </div>
