@@ -704,6 +704,10 @@ time {
   margin-top: 9px;
 }
 
+.skill-group:last-child {
+  grid-column: 1 / -1;
+}
+
 /* Certifications */
 
 .certifications {

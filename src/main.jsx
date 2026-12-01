@@ -50,15 +50,15 @@ const experience = [
     summary: 'Working on modernizing and maintaining enterprise applications across backend and frontend technologies.',
     details: [
       'Migrated legacy applications and developed new ones using modern technologies such as React, Kotlin, and Java.',
-      'Maintained multiple Spring and Java projects, resolving production and development issues.',
-      'Increased automatic test coverage of a 50k+ LoC project by 5% using JUnit and Mockito.'
+      'Monitoring of multiple Java applications with Splunk and batch jobs with Control-M, identifying and resolving issues.',
+      'Analysis and resolution of user-reported production incidents.'
     ]
   },
   {
     company: 'Fidelidade',
     role: 'Software Engineer (Summer Intern)',
     dates: 'July 2024 - August 2024',
-    logo: 'https://www.fidelidade.pt/style%20library/FidelidadeBranding/img/favicon.ico',
+    logo: 'public/favicon_fidelidade.ico',
     summary: 'Worked on OutSystems applications and performance analysis.',
     details: [
       'Completed OutSystems training and resolved application issues.',
@@ -72,8 +72,8 @@ const skills = {
   Backend: ['Java', "Spring Boot", 'Kotlin', 'Python', 'OCaml'],
   Frontend: ['React', 'TypeScript', 'JavaScript', 'Redux', 'HTML'],
   Databases: ['Oracle', "DB2", 'H2'],
-  Tools: ['Git', 'Maven', "Gradle", "Gemini CLI", 'OpenAPI 3.0'],
-  Other: ['JUnit 5', "Mockito", "Formal Verification", "Transpilers", "AST Transformations"]
+  Tools: ['Git', 'Maven', 'Splunk', 'Control-M', "Gradle", "Gemini CLI"],
+  Other: ['JUnit 5', "Mockito", 'OpenAPI 3.0', "Formal Verification", "Transpilers", "AST Transformations"]
 }
 
 const certifications = [
@@ -270,6 +270,7 @@ function App() {
                   <div className="language-row"><span>Portuguese</span><strong>Native</strong></div>
                   <div className="language-row"><span>English</span><strong>C1</strong></div>
                   <div className="language-row"><span>Spanish</span><strong>A2</strong></div>
+                  <div className="language-row"><span>French</span><strong>A1</strong></div>
                 </div>
               </div>
 
