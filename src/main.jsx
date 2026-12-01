@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import './styles.css'
 
@@ -58,7 +58,7 @@ const experience = [
     company: 'Fidelidade',
     role: 'Software Engineer (Summer Intern)',
     dates: 'July 2024 - August 2024',
-    logo: 'public/favicon_fidelidade.ico',
+    logo: `${import.meta.env.BASE_URL}favicon_fidelidade.ico`,
     summary: 'Worked on OutSystems applications and performance analysis.',
     details: [
       'Completed OutSystems training and resolved application issues.',
